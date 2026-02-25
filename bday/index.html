@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Birthday Surprise 💖</title>
+
+<style>
+/* GENERAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffdeeb, #0b0b0b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+}
+
+.hidden { display: none; }
+
+/* SECTIONS */
+section { display: none; animation: fadeIn 0.5s ease-in-out; }
+section.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* GIFT */
+.gift-box {
+    font-size: 90px;
+    cursor: pointer;
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* BUTTONS */
+button {
+    background-color: #ff4d94;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* CAROUSEL */
+.carousel {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    transform-style: preserve-3d;
+    animation: rotate 20s linear infinite;
+}
+@keyframes rotate {
+    0% { transform: perspective(1000px) rotateY(0deg); }
+    100% { transform: perspective(1000px) rotateY(360deg); }
+}
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotateY(calc(var(--i) * 60deg)) translateZ(300px);
+}
+.card img {
+    width: 150px;
+    height: 200px;
+    border-radius: 10px;
+}
+
+/* CHARACTER */
+.character-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border: 3px solid #ff4d94;
+}
+.character-circle img { width: 100%; }
+
+/* PROGRESS */
+.progress-container {
+    width: 100%;
+    height: 20px;
+    background: #222;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff4d94, #ff80bf);
+}
+
+/* COMPLIMENTS */
+.compliment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.reveal-btn {
+    position: relative;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: 12px;
+    border-radius: 25px;
+}
+.hidden-text {
+    color: transparent;
+    text-shadow: 0 0 8px rgba(255,255,255,0.25);
+}
+.reveal-btn.revealed .hidden-text {
+    color: white;
+    text-shadow: none;
+}
+.emoji {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+.reveal-btn.revealed .emoji {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* LETTER */
+.letter-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #ff4d94;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- SCREEN 1: GIFT -->
+<section id="screen1" class="active">
+    <div class="gift-box" onclick="openGift()">🎁</div>
+    <p>Open the gift, cutie 💖</p>
+</section>
+
+<!-- SCREEN 2: BIRTHDAY MESSAGE -->
+<section id="screen2">
+    <h1 id="greeting">Happy Birthday!</h1>
+    <p id="main-message">You make every day brighter.</p>
+    <button onclick="nextMessage()">Continue ✨</button>
+</section>
+
+<!-- SCREEN 3: GALLERY -->
+<section id="screen3">
+    <div class="carousel">
+        <div class="card" style="--i:1;"><img src="https://images.pexels.com/photos/858115/pexels-photo-858115.jpeg" /></div>
+        <div class="card" style="--i:2;"><img src="https://www.pixelstalk.net/wp-content/uploads/2016/07/Download-Free-Pictures-3840x2160.jpg" /></div>
+        <div class="card" style="--i:3;"><img src="C:\Users\kamba\OneDrive\Pictures\Screenshots 1\Screenshot 2025-12-21 154746.png" /></div>
+        <div class="card" style="--i:4;"><img src="C:\Users\kamba\OneDrive\Pictures\Screenshots 1\Screenshot 2025-12-08 232116.png" /></div>
+        <div class="card" style="--i:5;"><img src="https://via.placeholder.com/150" /></div>
+        <div class="card" style="--i:6;"><img src="https://via.placeholder.com/150" /></div>
+    </div>
+    <button onclick="nextScreen(4)">One more surprise 💕</button>
+</section>
+
+<!-- SCREEN 4: CUTENESS INTRO -->
+<section id="screen4">
+    <div class="character-circle">
+        <img src="https://media.giphy.com/media/3o7TKVUn7iM8FMEU24/giphy.gif">
+    </div>
+    <h1>Hey Beautiful</h1>
+    <p>Do you even know how cute you are?</p>
+    <button onclick="nextScreen(5)">Open My Heart 💖</button>
+</section>
+
+<!-- SCREEN 5: CUTENESS METER -->
+<section id="screen5">
+    <h2>Measuring your cuteness...</h2>
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+    <p id="percentageText">0%</p>
+    <p id="statusText">Calculating cuteness...</p>
+    <button id="seeComplimentsBtn" class="hidden" onclick="nextScreen(6)">See more →</button>
+</section>
+
+<!-- SCREEN 6: COMPLIMENTS -->
+<section id="screen6">
+    <h2>Just for you ❤️</h2>
+    <div class="compliment-list">
+        <button class="reveal-btn">
+            <span class="hidden-text">You look adorable</span>
+            <span class="emoji" onclick="reveal(this)">👀</span>
+        </button>
+        <button class="reveal-btn">
+            <span class="hidden-text">You have the sweetest vibe</span>
+            <span class="emoji" onclick="reveal(this)">✨</span>
+        </button>
+        <button class="reveal-btn">
+            <span class="hidden-text">You make everything special</span>
+            <span class="emoji" onclick="reveal(this)">❤️</span>
+        </button>
+    </div>
+    <button onclick="nextScreen(7)">Final Message 💌</button>
+</section>
+
+<!-- SCREEN 7: LETTER -->
+<section id="screen7">
+    <div class="letter-card">
+        <p>I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
+        <p><strong>You'll always be special to me. 💖</strong></p>
+    </div>
+</section>
+
+</div>
+
+<script>
+let step = 0;
+const messages = [
+    "I wish you a year filled with laughter and love.",
+    "You deserve all the happiness in the world.",
+    "Now, one more surprise awaits..."
+];
+
+function nextScreen(num) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen" + num).classList.add("active");
+    if(num === 5) startCutenessMeter();
+}
+
+function openGift() {
+    let name = prompt("What's your beautiful name?");
+    if(name){
+        document.getElementById("greeting").innerText = `Happy Birthday, ${name}!`;
+        nextScreen(2);
+    }
+}
+
+function nextMessage() {
+    if(step < messages.length){
+        document.getElementById("main-message").innerText = messages[step];
+        step++;
+    } else {
+        nextScreen(3);
+    }
+}
+
+function startCutenessMeter(){
+    let progress = 0;
+    const bar = document.getElementById("progress-bar");
+    const text = document.getElementById("percentageText");
+    const status = document.getElementById("statusText");
+    const btn = document.getElementById("seeComplimentsBtn");
+
+    const interval = setInterval(()=>{
+        progress++;
+        bar.style.width = progress + "%";
+        text.innerText = progress + "%";
+        if(progress >= 100){
+            text.innerText = "120%";
+            status.innerText = "⚠️ WARNING: TOO CUTE TO HANDLE";
+            btn.classList.remove("hidden");
+            clearInterval(interval);
+        }
+    },40);
+}
+
+function reveal(emoji){
+    emoji.closest(".reveal-btn").classList.add("revealed");
+}
+</script>
+
+</body>
+</html>
